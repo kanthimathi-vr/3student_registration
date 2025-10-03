@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-section">
+
+    <!-- Welcome / Hero Section -->
+    <div class="hero-content">
+        <h1>Welcome to the Student Admission Portal</h1>
+        <p>Apply online, track your application, and stay informed about your admission status.</p>
+        <a href="{{ url_for('register') }}" class="btn-primary">Register Now</a>
+    </div>
+
+</div>
+
+<!-- Info Grid Section -->
+<section class="info-grid">
+    <div class="grid-item">
+        <i class="fas fa-user-check grid-icon"></i>
+        <h2>Eligibility Criteria</h2>
+        <ul class="info-list">
+            <li>Completed previous education per course requirements</li>
+            <li>Minimum grades/percentage as per course</li>
+            <li>Age criteria according to institution</li>
+            <li>All required documents submitted</li>
+        </ul>
+    </div>
+
+    <div class="grid-item">
+        <i class="fas fa-file-alt grid-icon"></i>
+        <h2>Required Documents</h2>
+        <ul class="info-list">
+            <li>Passport-sized photograph</li>
+            <li>Previous educational certificates</li>
+            <li>Identity proof (Aadhar/Passport)</li>
+            <li>Proof of residence</li>
+            <li>Course-specific documents</li>
+        </ul>
+    </div>
+
+    <div class="grid-item">
+        <i class="fas fa-pen-nib grid-icon"></i>
+        <h2>How to Apply</h2>
+        <ol class="info-list">
+            <li>Click "Register Now"</li>
+            <li>Fill the online registration form</li>
+            <li>Upload required documents</li>
+            <li>Submit for admin approval</li>
+            <li>Receive email/SMS on approval</li>
+        </ol>
+    </div>
+
+    <div class="grid-item">
+        <i class="fas fa-lightbulb grid-icon"></i>
+        <h2>Important Tips</h2>
+        <ul class="info-list">
+            <li>Ensure all fields are filled correctly</li>
+            <li>Keep scanned copies ready</li>
+            <li>Check email for application updates</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

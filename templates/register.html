@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+/* Page Background */
+body {
+    /* Keeping the background image but making the overlay lighter */
+    background-image: url('{{ url_for("static", filename="logo1.jpg") }}');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Montserrat', sans-serif; /* Changed font for a modern feel */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Use flexbox for centering */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Form Container - Lighter, more structured look */
+.register-container {
+    max-width: 1100px; /* Slightly narrower */
+    width: 100%;
+    margin: 40px auto; /* Adjusting margin for flex centering */
+    padding: 30px 40px;
+    background: #ffffff; /* Solid white background */
+    border-radius: 15px; /* Softer rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Softer shadow */
+    color: #333; /* Dark text for high contrast */
+    border: 1px solid #e0e0e0;
+}
+
+/* Heading */
+.register-container h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800; /* Bolder for impact */
+    margin-bottom: 25px;
+    color: #007bff; /* Primary brand color */
+}
+
+/* Form Groups */
+.form-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+/* Icon Styling */
+.form-group i {
+    position: absolute;
+    top: 70%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #a0a0a0; /* Subtler icon color */
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+/* Inputs and Selects */
+.form-group input,
+.form-group select {
+    width: 85%;
+    padding: 12px 15px 12px 45px; /* padding-left for icon */
+    border-radius: 8px; /* Slightly less rounded */
+    border: 1px solid #ccc; /* Subtle border */
+    font-size: 16px;
+    background: #f8f8f8; /* Very light background for input */
+    color: #333;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #007bff; /* Highlight border on focus */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Active icon color on focus */
+.form-group input:focus ~ i,
+.form-group select:focus ~ i {
+    color: #007bff;
+}
+
+/* Labels */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px; /* Slightly smaller label */
+}
+
+/* Submit Button - Flat, modern blue */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    background-color: #007bff; /* Primary blue color */
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.btn-submit:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .register-container {
+        margin: 20px;
+        padding: 25px;
+    }
+}
+</style>
+
+<div class="register-container">
+    <h2>Register Now</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            <label for="name">{{ form.name.label }}</label>
+            <i class="fas fa-user"></i>
+            {{ form.name(class_="", placeholder="Enter your full name") }}
+        </div>
+
+        <div class="form-group">
+            <label for="email">{{ form.email.label }}</label>
+            <i class="fas fa-envelope"></i>
+            {{ form.email(class_="", placeholder="name@example.com") }}
+        </div>
+
+        <div class="form-group">
+            <label for="phone">{{ form.phone.label }}</label>
+            <i class="fas fa-phone"></i>
+            {{ form.phone(class_="", placeholder="e.g., +1 555-123-4567") }}
+        </div>
+
+        <div class="form-group">
+            <label for="course">{{ form.course.label }}</label>
+            <i class="fas fa-book"></i>
+            {{ form.course(class_="") }}
+        </div>
+
+        {{ form.submit(class_="btn-submit") }}
+    </form>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+{% endblock %}
